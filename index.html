@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メモアプリ</title>
+</head>
+<body>
+  <h1>メモアプリ</h1>
+  <textarea id="memo" rows="4" placeholder="ここにメモを書く"></textarea>
+  <button id="saveButton">保存</button>
+  <p id="savedMemo"></p>
+
+  <script>
+    const memo = document.getElementById("memo");
+    const saveButton = document.getElementById("saveButton");
+    const savedMemo = document.getElementById("savedMemo");
+
+    const saved = localStorage.getItem("memo");
+    if (saved) {
+      savedMemo.textContent = saved;
+    }
+
+    saveButton.addEventListener("click", () => {
+      savedMemo.textContent = memo.value;
+      localStorage.setItem ("memo", memo.value);                                      
+    });
+  </script>
+</body>
+</body>
+</html>
